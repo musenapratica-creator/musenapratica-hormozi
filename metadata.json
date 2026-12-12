@@ -1,0 +1,6 @@
+{
+  "name": "Muse na Prática",
+  "description": "Modelos prontos e método prático para extrair respostas úteis do Muse no dia a dia, por R$ 37,90 na Cakto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

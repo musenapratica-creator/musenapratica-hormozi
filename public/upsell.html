@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FBF9FD" />
+    <meta name="robots" content="noindex" />
+    <title>Muse para quem vende — caderno de implementação</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse 70% 45% at 5% 3%, rgba(225, 219, 255, 0.52), transparent 72%), #FBF9FD;
+        color: #0E1442;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 56px; }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(47, 59, 232, 0.2);
+        background: #FFFFFF;
+        color: #0E1442;
+        padding: 12px 16px;
+        border-radius: 16px;
+        box-shadow: 10px 12px 28px rgba(77, 67, 116, 0.08);
+        font-size: 0.92rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+      }
+      .status span:first-child { color: #2F3BE8; font-weight: 800; }
+      .hero {
+        display: grid;
+        gap: 24px;
+        align-items: center;
+        border: 1px solid rgba(14, 20, 66, 0.08);
+        background: #FFFFFF;
+        box-shadow: 14px 18px 36px rgba(77, 67, 116, 0.12);
+        border-radius: 24px;
+        padding: 24px;
+      }
+      @media (min-width: 768px) {
+        .hero { grid-template-columns: 0.9fr 1.1fr; padding: 36px; }
+      }
+      .hero img { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; border-radius: 16px; }
+      .eyebrow { color: #2F3BE8; font-size: 0.85rem; font-weight: 700; margin: 0 0 8px; }
+      h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; margin: 0 0 12px; color: #0E1442; }
+      .lead { color: #4A4F72; margin: 0 0 20px; }
+      .offer-box {
+        margin-top: 28px;
+        border: 1px solid rgba(47, 59, 232, 0.18);
+        background: #FFFFFF;
+        box-shadow: 14px 18px 36px rgba(77, 67, 116, 0.12);
+        border-radius: 24px;
+        padding: 24px;
+      }
+      .offer-list { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 10px; color: #0E1442; }
+      .offer-list li { display: flex; gap: 8px; font-weight: 500; }
+      .offer-list span { color: #2F3BE8; font-weight: 800; }
+      .price { font-size: 2.2rem; font-weight: 800; color: #2F3BE8; margin-bottom: 16px; }
+      .price small { font-size: 0.9rem; color: #4A4F72; font-weight: 500; }
+      .price-anchor { font-size: 0.88rem; color: #6B7094; text-decoration: line-through; margin-bottom: 2px; }
+      .guarantee-note {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: #EAF8F0;
+        border: 1px solid rgba(16, 138, 76, 0.2);
+        color: #0E1442;
+        font-size: 0.86rem;
+        font-weight: 600;
+      }
+      .guarantee-note strong { color: #108A4C; }
+      cakto-upsell-accept::part(button) {
+        background-color: #2F3BE8;
+        color: #FFFFFF;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 14px 24px;
+      }
+      cakto-upsell-reject::part(button) {
+        color: #4A4F72;
+      }
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid rgba(14, 20, 66, 0.1);
+        padding-top: 20px;
+        font-size: 0.82rem;
+        color: #4A4F72;
+      }
+      footer a { color: #2F3BE8; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="status" role="status">
+        <span>✓</span>
+        <span>Pagamento confirmado. O e-book Muse na Prática chega no seu e-mail e na área de membros.</span>
+      </div>
+
+      <section class="hero">
+        <img
+          src="/img/mockup-upsell.webp"
+          width="800"
+          height="800"
+          alt="Mockup do e-book Muse para quem vende, um caderno de implementação em PDF"
+        />
+        <div>
+          <p class="eyebrow">Oferta única pós-compra · Não aparece novamente</p>
+          <h1>Transforme seus comandos no Muse em uma rotina de vendas em 15 etapas prontas</h1>
+          <p class="lead">
+            Você já garantiu o guia para falar do jeito certo com o Muse. O próximo gargalo é transformar comandos
+            soltos em vendas previsíveis toda semana — sem travar na oferta, no conteúdo ou no atendimento.
+          </p>
+        </div>
+      </section>
+
+      <section class="offer-box" id="oferta">
+        <p class="eyebrow">Caderno de implementação · PDF completo para quem vende</p>
+        <ul class="offer-list">
+          <li><span>✓</span> <strong>15 etapas sequenciais com pedidos prontos</strong> para oferta, conteúdo e atendimento (Valor: R$ 97)</li>
+          <li><span>✓</span> <strong>Quadros de saída e exemplos reais</strong> em cada etapa para você só adaptar (Valor: R$ 47)</li>
+          <li><span>✓</span> <strong>Ficha da oferta + voz da marca + calendário semanal</strong> do seu negócio (Valor: R$ 37)</li>
+          <li><span>✓</span> <strong>Planilha de registro de conversas e revisão semanal</strong> para não perder leads (Valor: R$ 16)</li>
+        </ul>
+
+        <div class="price-anchor">Valor total somado: R$ 197</div>
+        <div class="price">R$ 67 <small>pagamento único · liberação em 1 clique</small></div>
+
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#2F3BE8"
+            text-color="#FFFFFF"
+            upsell-accept-url="members_area"
+            offer-id="sof9wk5"
+            app-base-url="https://app.cakto.com.br"
+            offer-type="upsell"
+            upsell-reject-url="/downsell.html"
+          >
+            Sim, quero adicionar o Caderno de Vendas por R$ 67
+          </cakto-upsell-accept>
+          <cakto-upsell-reject upsell-reject-url="/downsell.html">
+            Não, obrigado. Prefiro montar minha rotina comercial sozinho
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+        <div class="guarantee-note">
+          <strong>Garantia incondicional de 7 dias:</strong> adicione com 1 clique agora e teste sem risco pela Cakto.
+        </div>
+        <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+      </section>
+
+      <footer>
+        <p>E-book independente, sem vínculo com a Meta. Muse é marca da Meta Platforms.</p>
+        <p>2026 Muse na Prática · <a href="/privacidade.html">Política de Privacidade</a> · <a href="/termos.html">Termos de Uso</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

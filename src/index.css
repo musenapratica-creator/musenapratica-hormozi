@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bg: #FBF9FD;
+    --surface: #FFFFFF;
+    --surface-soft: #F5F2FB;
+    --text: #0E1442;
+    --muted: #4A4F72;
+    --accent: #2F3BE8;
+    --accent-2: #7C5CFF;
+    --line: rgba(14, 20, 66, 0.1);
+    --shadow-soft: 10px 12px 28px rgba(77, 67, 116, 0.09), -9px -9px 24px rgba(255, 255, 255, 0.94);
+    --shadow-raised: 14px 18px 36px rgba(77, 67, 116, 0.13), -10px -10px 28px rgba(255, 255, 255, 0.96);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 70% 45% at 5% 3%, rgba(225, 219, 255, 0.52), transparent 72%),
+      var(--bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Soft 3D clay/neumorphic elevations matching the original landing page */
+.clay-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(14, 20, 66, 0.08);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.clay-raised {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(47, 59, 232, 0.12);
+  box-shadow: var(--shadow-raised), inset 0 1px 0 rgba(255, 255, 255, 1);
+  backdrop-filter: blur(12px);
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(124, 92, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 92, 255, 0.07) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+/* Character levitation, interactive hop, chip float, parallax text swap & CTA shine */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes character-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) scale(1.018) rotate(-1deg);
+  }
+}
+
+@keyframes character-hop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(0, -16px, 0) scale(1.05) rotate(-3deg);
+  }
+  65% {
+    transform: translate3d(0, 2px, 0) scale(0.98) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes float-chip-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes float-chip-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes hero-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cta-shine {
+  0% {
+    transform: translateX(-130%);
+  }
+  38%, 100% {
+    transform: translateX(130%);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4.2s ease-in-out infinite;
+}
+
+.animate-character-breathe {
+  animation: character-breathe 4.4s ease-in-out infinite;
+}
+
+.animate-character-hop {
+  animation: character-hop 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-float-chip-a {
+  animation: float-chip-a 3.8s ease-in-out infinite;
+}
+
+.animate-float-chip-b {
+  animation: float-chip-b 4.4s ease-in-out infinite;
+}
+
+.animate-hero-swap {
+  animation: hero-slide-in 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-shine-layer {
+  animation: cta-shine 3.4s ease-in-out infinite;
+}
+
+.perspective-3d {
+  perspective: 950px;
+}
+
+.parallax-layer {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.phone-3d-frame {
+  box-shadow:
+    0 24px 48px rgba(46, 42, 88, 0.14),
+    0 4px 12px rgba(47, 59, 232, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
